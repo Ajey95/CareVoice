@@ -1,0 +1,35 @@
+Documentation: AI Appointment Scheduling Assistant
+Problem Statement
+Traditional phone-based appointment scheduling for healthcare clinics is often inefficient, leading to long hold times for patients and a high administrative burden on front-desk staff. This can result in delayed care, scheduling errors, and a frustrating patient experience, especially for those with urgent needs or for elderly patients who require more assistance. There is a need for an automated, intelligent, and instantly available system to handle this crucial first point of contact.
+
+Tech Stack Used
+Voice AI & Telephony Platform: Vapi was used to manage the phone number, real-time voice transcription, text-to-speech synthesis, and to host the core AI assistant.
+
+Language Model (AI Brain): OpenAI GPT-4o served as the conversational model, understanding the user's intent and extracting information based on the system prompt.
+
+Backend Automation & Workflow: n8n (Cloud) acted as the central hub or "glue" for the system, receiving data from Vapi and orchestrating actions with other services.
+
+Scheduling: Google Calendar was used as the clinic's scheduling system, where final appointments were programmatically created.
+
+Data Logging: Google Sheets was used to create a persistent, real-time log of every successful appointment booked through the system.
+
+Solution Workflow
+The system operates through a seamless, five-step, event-driven workflow:
+
+Initiate Call: A patient calls the phone number managed by Vapi.
+
+Conversational AI: The Vapi assistant, "Riley," engages the caller in a natural conversation. Guided by its detailed system prompt, it collects all eight required parameters: patient name, date of birth, phone number, appointment type, preferred provider, symptoms, urgency, and desired date/time in the IST time zone.
+
+Trigger Tool Call: Once all information is gathered and confirmed with the user, the Vapi assistant executes the scheduleAppointment tool. This action sends a webhook containing all eight parameters as a JSON payload to the n8n workflow's unique URL.
+
+Backend Orchestration (n8n):
+
+The n8n workflow is triggered by the incoming webhook.
+
+It immediately sends a "200 OK" success response back to Vapi, allowing the call to proceed without timeout errors.
+
+In the background, the n8n workflow takes the data from the webhook and performs two parallel actions: it appends a new row to the Google Sheet log and creates a new, detailed event in the Google Calendar.
+
+Final Confirmation: Upon receiving the initial success response from n8n, the Vapi assistant informs the patient that their appointment is successfully booked and provides any final instructions before politely ending the call.
+
+

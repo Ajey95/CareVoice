@@ -1,0 +1,8 @@
+CareVoiceAI_Hackathon/
+├── workflows/
+│   └── main_workflow.json
+├── config/
+│   └── vapi_assistant_prompt.md
+├── demo/
+│   └── demo_recording.mp4
+└── README.md
